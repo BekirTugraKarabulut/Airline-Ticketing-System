@@ -1,4 +1,4 @@
-package com.airline_ticketing_system;
+package com.airline_ticketing_system.starter;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

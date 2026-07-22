@@ -1,0 +1,35 @@
+package com.airline_ticketing_system.controller.airline.impl;
+
+import com.airline_ticketing_system.controller.airline.AirlineController;
+import com.airline_ticketing_system.dto.DtoAirline;
+import com.airline_ticketing_system.dto.DtoAirlineUI;
+import com.airline_ticketing_system.service.airline.AirlineService;
+import jakarta.validation.Valid;
+import org.springframework.web.bind.annotation.*;
+import static com.airline_ticketing_system.config.RestApis.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping(SYSTEM)
+public class AirlineControllerImpl implements AirlineController {
+
+    private final AirlineService airlineService;
+
+    public AirlineControllerImpl(AirlineService airlineService) {
+        this.airlineService = airlineService;
+    }
+
+    @PostMapping(AIRLINE_CREATE)
+    @Override
+    public DtoAirline createAirline(@Valid @RequestBody DtoAirlineUI dtoAirlineUI) {
+        return airlineService.createAirline(dtoAirlineUI);
+    }
+
+    @GetMapping(AIRLINE_ALL)
+    @Override
+    public List<DtoAirline> getAllAirlines() {
+        return airlineService.getAllAirlines();
+    }
+
+}
