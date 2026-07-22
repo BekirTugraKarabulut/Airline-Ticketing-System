@@ -35,7 +35,7 @@ public class RouteServiceImpl implements RouteService {
                 .orElseThrow(() -> new IllegalArgumentException("Arrival airport not found with ID: " + dtoRouteRequest.getArrivalAirport()));
         route.setArrivalAirport(arrivalAirport);
 
-        if(route.getDepartureAirport().getId().equals(route.getDepartureAirport().getId())) {
+        if(route.getDepartureAirport().getId().equals(route.getArrivalAirport().getId())) {
             throw new IllegalArgumentException("Departure and arrival airports cannot be the same.");
         }
 
@@ -43,6 +43,7 @@ public class RouteServiceImpl implements RouteService {
         routeRepository.save(route);
 
         DtoRoute dtoRoute = new DtoRoute();
+        dtoRoute.setId(route.getId());
         dtoRoute.setDepartureAirportName(departureAirport.getAirportName());
         dtoRoute.setArrivalAirportName(arrivalAirport.getAirportName());
         dtoRoute.setDistanceKm(route.getDistanceKm());
