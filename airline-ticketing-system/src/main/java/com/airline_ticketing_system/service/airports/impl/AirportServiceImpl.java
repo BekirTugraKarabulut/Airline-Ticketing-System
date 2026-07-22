@@ -1,7 +1,7 @@
 package com.airline_ticketing_system.service.airports.impl;
 
 import com.airline_ticketing_system.dto.DtoAirport;
-import com.airline_ticketing_system.dto.DtoAirportUI;
+import com.airline_ticketing_system.dto.DtoAirportRequest;
 import com.airline_ticketing_system.entity.Airport;
 import com.airline_ticketing_system.repository.AirportRepository;
 import com.airline_ticketing_system.service.airports.AirportService;
@@ -19,13 +19,13 @@ public class AirportServiceImpl implements AirportService {
     }
 
     @Override
-    public DtoAirport createAirport(DtoAirportUI dtoAirportUI) {
+    public DtoAirport createAirport(DtoAirportRequest dtoAirportRequest) {
 
         Airport airport = new Airport();
-        airport.setAirportName(dtoAirportUI.getAirportName());
-        airport.setCountry(dtoAirportUI.getCountry());
-        airport.setCity(dtoAirportUI.getCity());
-        airport.setCode(dtoAirportUI.getCode());
+        airport.setAirportName(dtoAirportRequest.getAirportName());
+        airport.setCountry(dtoAirportRequest.getCountry());
+        airport.setCity(dtoAirportRequest.getCity());
+        airport.setCode(dtoAirportRequest.getCode());
 
         if(airportRepository.findByAirportName(airport.getAirportName()).isPresent()){
             throw new RuntimeException("Airport with name " + airport.getAirportName() + " already exists");

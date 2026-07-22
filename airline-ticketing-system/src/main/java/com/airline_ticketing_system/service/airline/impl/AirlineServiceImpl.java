@@ -1,7 +1,7 @@
 package com.airline_ticketing_system.service.airline.impl;
 
 import com.airline_ticketing_system.dto.DtoAirline;
-import com.airline_ticketing_system.dto.DtoAirlineUI;
+import com.airline_ticketing_system.dto.DtoAirlineRequest;
 import com.airline_ticketing_system.entity.Airline;
 import com.airline_ticketing_system.repository.AirlineRepository;
 import com.airline_ticketing_system.service.airline.AirlineService;
@@ -19,11 +19,11 @@ public class AirlineServiceImpl implements AirlineService {
     }
 
     @Override
-    public DtoAirline createAirline(DtoAirlineUI dtoAirlineUI) {
+    public DtoAirline createAirline(DtoAirlineRequest dtoAirlineRequest) {
 
         Airline airline = new Airline();
-        airline.setName(dtoAirlineUI.getName());
-        airline.setCode(dtoAirlineUI.getCode());
+        airline.setName(dtoAirlineRequest.getName());
+        airline.setCode(dtoAirlineRequest.getCode());
 
         if(airlineRepository.findByName(airline.getName()).isPresent()){
             throw new RuntimeException("Airline with name " + airline.getName() + " already exists.");

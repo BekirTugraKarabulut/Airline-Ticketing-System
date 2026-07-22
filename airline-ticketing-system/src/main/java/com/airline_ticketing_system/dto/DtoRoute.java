@@ -11,6 +11,8 @@ import lombok.Setter;
 @NoArgsConstructor
 public class DtoRoute {
 
+    private Long id;
+
     private String departureAirportName;
 
     private String arrivalAirportName;

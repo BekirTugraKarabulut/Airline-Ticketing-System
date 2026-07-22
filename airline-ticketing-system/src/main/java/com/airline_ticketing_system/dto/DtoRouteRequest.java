@@ -10,7 +10,7 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class DtoRouteUI {
+public class DtoRouteRequest {
 
     @NotNull
     private Long departureAirport;

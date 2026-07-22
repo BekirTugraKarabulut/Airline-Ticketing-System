@@ -1,7 +1,7 @@
 package com.airline_ticketing_system.service.route.impl;
 
 import com.airline_ticketing_system.dto.DtoRoute;
-import com.airline_ticketing_system.dto.DtoRouteUI;
+import com.airline_ticketing_system.dto.DtoRouteRequest;
 import com.airline_ticketing_system.entity.Airport;
 import com.airline_ticketing_system.entity.Route;
 import com.airline_ticketing_system.repository.AirportRepository;
@@ -23,23 +23,23 @@ public class RouteServiceImpl implements RouteService {
     }
 
     @Override
-    public DtoRoute createRoute(DtoRouteUI dtoRouteUI) {
+    public DtoRoute createRoute(DtoRouteRequest dtoRouteRequest) {
 
         Route route = new Route();
 
-        Airport departureAirport = airportRepository.findById(dtoRouteUI.getDepartureAirport())
-                .orElseThrow(() -> new IllegalArgumentException("Departure airport not found with ID: " + dtoRouteUI.getDepartureAirport()));
+        Airport departureAirport = airportRepository.findById(dtoRouteRequest.getDepartureAirport())
+                .orElseThrow(() -> new IllegalArgumentException("Departure airport not found with ID: " + dtoRouteRequest.getDepartureAirport()));
         route.setDepartureAirport(departureAirport);
 
-        Airport arrivalAirport = airportRepository.findById(dtoRouteUI.getArrivalAirport())
-                .orElseThrow(() -> new IllegalArgumentException("Arrival airport not found with ID: " + dtoRouteUI.getArrivalAirport()));
+        Airport arrivalAirport = airportRepository.findById(dtoRouteRequest.getArrivalAirport())
+                .orElseThrow(() -> new IllegalArgumentException("Arrival airport not found with ID: " + dtoRouteRequest.getArrivalAirport()));
         route.setArrivalAirport(arrivalAirport);
 
         if(route.getDepartureAirport().getId().equals(route.getDepartureAirport().getId())) {
             throw new IllegalArgumentException("Departure and arrival airports cannot be the same.");
         }
 
-        route.setDistanceKm(dtoRouteUI.getDistanceKm());
+        route.setDistanceKm(dtoRouteRequest.getDistanceKm());
         routeRepository.save(route);
 
         DtoRoute dtoRoute = new DtoRoute();
@@ -60,6 +60,7 @@ public class RouteServiceImpl implements RouteService {
         } else {
             return routes.stream().map(route -> {
                 DtoRoute dtoRoute = new DtoRoute();
+                dtoRoute.setId(route.getId());
                 dtoRoute.setDepartureAirportName(route.getDepartureAirport().getAirportName());
                 dtoRoute.setArrivalAirportName(route.getArrivalAirport().getAirportName());
                 dtoRoute.setDistanceKm(route.getDistanceKm());

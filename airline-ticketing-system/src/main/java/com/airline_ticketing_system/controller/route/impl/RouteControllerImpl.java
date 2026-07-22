@@ -2,7 +2,7 @@ package com.airline_ticketing_system.controller.route.impl;
 
 import com.airline_ticketing_system.controller.route.RouteController;
 import com.airline_ticketing_system.dto.DtoRoute;
-import com.airline_ticketing_system.dto.DtoRouteUI;
+import com.airline_ticketing_system.dto.DtoRouteRequest;
 import com.airline_ticketing_system.service.route.RouteService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
@@ -23,8 +23,8 @@ public class RouteControllerImpl implements RouteController {
 
     @PostMapping(ROUTE_CREATE)
     @Override
-    public DtoRoute createRoute(@Valid @RequestBody DtoRouteUI dtoRouteUI) {
-        return routeService.createRoute(dtoRouteUI);
+    public DtoRoute createRoute(@Valid @RequestBody DtoRouteRequest dtoRouteRequest) {
+        return routeService.createRoute(dtoRouteRequest);
     }
 
     @GetMapping(ROUTE_ALL)

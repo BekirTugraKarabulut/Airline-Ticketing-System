@@ -11,7 +11,7 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class DtoAirportUI {
+public class DtoAirportRequest {
 
     private Long id;
 

@@ -2,7 +2,7 @@ package com.airline_ticketing_system.controller.airline.impl;
 
 import com.airline_ticketing_system.controller.airline.AirlineController;
 import com.airline_ticketing_system.dto.DtoAirline;
-import com.airline_ticketing_system.dto.DtoAirlineUI;
+import com.airline_ticketing_system.dto.DtoAirlineRequest;
 import com.airline_ticketing_system.service.airline.AirlineService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
@@ -22,8 +22,8 @@ public class AirlineControllerImpl implements AirlineController {
 
     @PostMapping(AIRLINE_CREATE)
     @Override
-    public DtoAirline createAirline(@Valid @RequestBody DtoAirlineUI dtoAirlineUI) {
-        return airlineService.createAirline(dtoAirlineUI);
+    public DtoAirline createAirline(@Valid @RequestBody DtoAirlineRequest dtoAirlineRequest) {
+        return airlineService.createAirline(dtoAirlineRequest);
     }
 
     @GetMapping(AIRLINE_ALL)
