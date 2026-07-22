@@ -4,6 +4,7 @@ import com.airline_ticketing_system.controller.route.RouteController;
 import com.airline_ticketing_system.dto.DtoRoute;
 import com.airline_ticketing_system.dto.DtoRouteRequest;
 import com.airline_ticketing_system.service.route.RouteService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
@@ -13,6 +14,7 @@ import static com.airline_ticketing_system.config.RestApis.*;
 
 @RestController
 @RequestMapping(SYSTEM)
+@Tag(name = "Route Process", description = "Controller for managing routes")
 public class RouteControllerImpl implements RouteController {
 
     private final RouteService routeService;

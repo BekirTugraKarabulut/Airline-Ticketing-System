@@ -1,5 +1,6 @@
 package com.airline_ticketing_system.entity;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -11,6 +12,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "flights")
+@Schema(name = "Flight", description = "Represents a flight entity in the airline ticketing system.")
 @Setter
 @Getter
 @NoArgsConstructor
