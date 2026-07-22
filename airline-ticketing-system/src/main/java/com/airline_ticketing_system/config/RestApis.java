@@ -16,4 +16,7 @@ public class RestApis {
     public final static String ROUTE_CREATE = "/route-create";
     public final static String ROUTE_ALL = "/route-all";
 
+    public final static String FLIGHT_CREATE = "/flight-create";
+    public final static String FLIGHT_ALL = "/flight-all";
+
 }
