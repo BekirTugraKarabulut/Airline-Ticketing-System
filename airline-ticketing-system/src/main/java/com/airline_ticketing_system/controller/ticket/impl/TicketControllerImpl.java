@@ -5,6 +5,7 @@ import com.airline_ticketing_system.dto.DtoTicket;
 import com.airline_ticketing_system.dto.DtoTicketRequest;
 import com.airline_ticketing_system.service.ticket.TicketService;
 import com.airline_ticketing_system.service.ticket.ticketNumberSearch.TicketNumberSearchService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
@@ -12,6 +13,7 @@ import static com.airline_ticketing_system.config.RestApis.*;
 
 @RestController
 @RequestMapping(SYSTEM)
+@Tag(name = "Ticket Process", description = "Controller for managing tickets in the airline ticketing system")
 public class TicketControllerImpl implements TicketController {
 
     private final TicketService ticketService;
