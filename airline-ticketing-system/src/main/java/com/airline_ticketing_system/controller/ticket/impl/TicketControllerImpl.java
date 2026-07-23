@@ -1,0 +1,36 @@
+package com.airline_ticketing_system.controller.ticket.impl;
+
+import com.airline_ticketing_system.controller.ticket.TicketController;
+import com.airline_ticketing_system.dto.DtoTicket;
+import com.airline_ticketing_system.dto.DtoTicketRequest;
+import com.airline_ticketing_system.service.ticket.TicketService;
+import com.airline_ticketing_system.service.ticket.ticketNumberSearch.TicketNumberSearchService;
+import jakarta.validation.Valid;
+import org.springframework.web.bind.annotation.*;
+
+import static com.airline_ticketing_system.config.RestApis.*;
+
+@RestController
+@RequestMapping(SYSTEM)
+public class TicketControllerImpl implements TicketController {
+
+    private final TicketService ticketService;
+    private final TicketNumberSearchService ticketNumberSearchService;
+
+    public TicketControllerImpl(TicketService ticketService, TicketNumberSearchService ticketNumberSearchService) {
+        this.ticketService = ticketService;
+        this.ticketNumberSearchService = ticketNumberSearchService;
+    }
+
+    @PostMapping(TICKET_CREATE)
+    @Override
+    public DtoTicket createTicket(@Valid @RequestBody DtoTicketRequest dtoTicketRequest) {
+        return ticketService.createTicket(dtoTicketRequest);
+    }
+
+    @GetMapping(TICKET_BY_TICKET_NUMBER)
+    public DtoTicket getTicketByTicketNumber(@PathVariable(name = "ticketNumber" , required = true) String ticketNumber){
+        return ticketNumberSearchService.getTicketByTicketNumber(ticketNumber);
+    }
+
+}

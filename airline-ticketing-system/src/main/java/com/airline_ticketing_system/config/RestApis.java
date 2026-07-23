@@ -19,4 +19,7 @@ public class RestApis {
     public final static String FLIGHT_CREATE = "/flight-create";
     public final static String FLIGHT_ALL = "/flight-all";
 
+    public final static String TICKET_CREATE = "/ticket-create";
+    public final static String TICKET_BY_TICKET_NUMBER = "/ticket-by/{ticketNumber}";
+
 }

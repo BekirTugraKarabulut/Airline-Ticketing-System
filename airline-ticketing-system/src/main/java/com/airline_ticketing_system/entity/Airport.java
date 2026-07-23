@@ -21,16 +21,16 @@ public class Airport {
     @Column(name = "id")
     private Long id;
 
-    @Column(name = "airport_name" , unique = true)
+    @Column(name = "airport_name" , unique = true , nullable = false)
     private String airportName;
 
-    @Column(name = "country")
+    @Column(name = "country" , nullable = false)
     private String country;
 
-    @Column(name = "city")
+    @Column(name = "city" , nullable = false)
     private String city;
 
-    @Column(name = "code" , unique = true)
+    @Column(name = "code" , unique = true , nullable = false)
     private String code;
 
 }

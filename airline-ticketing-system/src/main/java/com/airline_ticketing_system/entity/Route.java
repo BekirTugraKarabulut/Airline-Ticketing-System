@@ -29,7 +29,7 @@ public class Route {
     @JoinColumn(name = "arrival_airport_id", referencedColumnName = "id")
     private Airport arrivalAirport;
 
-    @Column(name = "distance_km")
+    @Column(name = "distance_km" , nullable = false)
     private Integer distanceKm;
 
 }
