@@ -21,22 +21,22 @@ public class TicketNumberSearchService {
         Optional<Ticket> ticket = ticketRepository.findByTicketNumber(ticketNumber);
 
         if (ticket.isPresent()) {
-            DtoTicket dtoTicket = new DtoTicket();
-            dtoTicket.setAirlineName(ticket.get().getFlight().getAirline().getName());
-            dtoTicket.setAirlineCode(ticket.get().getFlight().getAirline().getCode());
-            dtoTicket.setDepartureAirport(ticket.get().getFlight().getRoute().getDepartureAirport().getAirportName());
-            dtoTicket.setArrivalAirport(ticket.get().getFlight().getRoute().getArrivalAirport().getAirportName());
-            dtoTicket.setDepartureTime(ticket.get().getFlight().getDepartureTime());
-            dtoTicket.setArrivalTime(ticket.get().getFlight().getArrivalTime());
-            dtoTicket.setTckn(ticket.get().getTckn());
-            dtoTicket.setPassengerName(ticket.get().getPassengerName());
-            dtoTicket.setPassengerSurname(ticket.get().getPassengerSurname());
-            dtoTicket.setTicketNumber(ticket.get().getTicketNumber());
-            dtoTicket.setSeatNumber(ticket.get().getSeatNumber());
-            dtoTicket.setPrice(ticket.get().getPrice());
-            dtoTicket.setMaskedCreditCardNumber(ticket.get().getMaskedCreditCardNumber());
-            dtoTicket.setPurchaseDate(ticket.get().getPurchaseDate());
-            return dtoTicket;
+            return DtoTicket.builder()
+                    .airlineName(ticket.get().getFlight().getAirline().getName())
+                    .airlineCode(ticket.get().getFlight().getAirline().getCode())
+                    .departureAirport(ticket.get().getFlight().getRoute().getDepartureAirport().getAirportName())
+                    .arrivalAirport(ticket.get().getFlight().getRoute().getArrivalAirport().getAirportName())
+                    .departureTime(ticket.get().getFlight().getDepartureTime())
+                    .arrivalTime(ticket.get().getFlight().getArrivalTime())
+                    .tckn(ticket.get().getTckn())
+                    .passengerName(ticket.get().getPassengerName())
+                    .passengerSurname(ticket.get().getPassengerSurname())
+                    .ticketNumber(ticket.get().getTicketNumber())
+                    .seatNumber(ticket.get().getSeatNumber())
+                    .price(ticket.get().getPrice())
+                    .maskedCreditCardNumber(ticket.get().getMaskedCreditCardNumber())
+                    .purchaseDate(ticket.get().getPurchaseDate())
+                    .build();
         }else{
             throw new RuntimeException("Ticket not found with ticket number: " + ticketNumber);
         }
