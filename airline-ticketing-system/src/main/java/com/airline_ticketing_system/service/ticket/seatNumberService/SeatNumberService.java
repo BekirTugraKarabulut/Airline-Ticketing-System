@@ -1,30 +1,45 @@
 package com.airline_ticketing_system.service.ticket.seatNumberService;
 
 import com.airline_ticketing_system.entity.Flight;
+import com.airline_ticketing_system.entity.Ticket;
+import com.airline_ticketing_system.repository.TicketRepository;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 public class SeatNumberService {
 
+    private final TicketRepository ticketRepository;
+
+    public SeatNumberService(TicketRepository ticketRepository) {
+        this.ticketRepository = ticketRepository;
+    }
+
     public String generateSeatNumber(Flight flight) {
 
         if (flight == null) {
-            throw new IllegalArgumentException("Flight must not be null");
+            throw new IllegalArgumentException("Flight cannot be null");
         }
 
-        if (flight.getCapacity() <= 0) {
-            throw new IllegalArgumentException("Flight capacity must be greater than zero");
+        List<Ticket> tickets =
+                ticketRepository.findAllByFlightId(flight.getId());
+
+        Set<String> soldSeats = tickets.stream()
+                .map(Ticket::getSeatNumber)
+                .collect(Collectors.toSet());
+
+        for (int seat = 1; seat <= flight.getCapacity(); seat++) {
+
+            String seatNumber = "ST-" + seat;
+
+            if (!soldSeats.contains(seatNumber)) {
+                return seatNumber;
+            }
         }
 
-        if (flight.getSoldSeats() < 0) {
-            throw new IllegalArgumentException("Sold seats cannot be negative");
-        }
-
-        if (flight.getSoldSeats() >= flight.getCapacity()) {
-            throw new IllegalArgumentException("There are no available seats on this flight");
-        }
-
-        return "ST-" + (flight.getSoldSeats() + 1);
+        throw new IllegalArgumentException("No seat number found for flight " + flight.getId());
     }
-
 }

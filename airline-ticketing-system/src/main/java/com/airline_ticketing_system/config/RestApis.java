@@ -22,4 +22,6 @@ public class RestApis {
     public final static String TICKET_CREATE = "/ticket-create";
     public final static String TICKET_BY_TICKET_NUMBER = "/ticket-by/{ticketNumber}";
 
+    public final static String DELETE_TICKET = "/ticket-cancel/{ticketNumber}";
+
 }
