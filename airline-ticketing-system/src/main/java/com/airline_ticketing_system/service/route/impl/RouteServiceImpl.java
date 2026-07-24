@@ -36,7 +36,7 @@ public class RouteServiceImpl implements RouteService {
         route.setDepartureAirport(departureAirport);
 
         Airport arrivalAirport = airportRepository.findById(dtoRouteRequest.getArrivalAirport())
-                .orElseThrow(() -> new AirportException(new ErrorMessage(MessageType.AIRPORT_NOT_FOUND , dtoRouteRequest.getDepartureAirport().toString())));
+                .orElseThrow(() -> new AirportException(new ErrorMessage(MessageType.AIRPORT_NOT_FOUND , dtoRouteRequest.getArrivalAirport().toString())));
         route.setArrivalAirport(arrivalAirport);
 
         if(route.getDepartureAirport().getId().equals(route.getArrivalAirport().getId())) {

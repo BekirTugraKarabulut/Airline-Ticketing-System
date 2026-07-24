@@ -23,8 +23,7 @@ public class CreditCardService {
                                             .replace(",", "");
 
         if (normalized.length() != 16) {
-            throw new CreditCardException(new ErrorMessage(MessageType.CREDIT_CARD_INVALID_LENGTH ,
-                    creditCardNumber.substring(0,6) + "******" + creditCardNumber.substring(12)));
+            throw new CreditCardException(new ErrorMessage(MessageType.CREDIT_CARD_INVALID_LENGTH , creditCardNumber));
         }
 
         return maskCreditCardNumber(normalized);

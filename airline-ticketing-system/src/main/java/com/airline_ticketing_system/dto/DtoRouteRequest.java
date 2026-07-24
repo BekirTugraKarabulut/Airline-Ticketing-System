@@ -1,6 +1,7 @@
 package com.airline_ticketing_system.dto;
 
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -18,6 +19,7 @@ public class DtoRouteRequest {
     @NotNull
     private Long arrivalAirport;
 
+    @Positive
     @NotNull
     private Integer distanceKm;
 

@@ -7,7 +7,7 @@ public class TcknProcessService {
 
     public boolean processTckn(String tckn) {
 
-        if (tckn.length() != 11 || tckn == null) {
+        if (tckn == null || tckn.length() != 11) {
             return false;
         }
 
@@ -21,7 +21,7 @@ public class TcknProcessService {
             tcknArray[i] = Integer.parseInt(String.valueOf(tckn.charAt(i)));
         }
 
-        if(tcknArray[10] % 2 != 0 || tcknArray[0] == 0 || tcknArray.length != 11){
+        if(tcknArray[10] % 2 != 0 || tcknArray[0] == 0){
             return false;
         }
 
