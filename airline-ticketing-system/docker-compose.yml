@@ -1,0 +1,12 @@
+services:
+  airline-ticketing-system:
+    build: .
+    container_name: airline-ticketing-system
+
+    ports:
+      - "8085:8085"
+
+    volumes:
+      - ./data:/app/data
+
+    restart: unless-stopped
