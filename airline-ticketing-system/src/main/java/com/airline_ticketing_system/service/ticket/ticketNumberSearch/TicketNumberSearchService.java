@@ -2,6 +2,10 @@ package com.airline_ticketing_system.service.ticket.ticketNumberSearch;
 
 import com.airline_ticketing_system.dto.DtoTicket;
 import com.airline_ticketing_system.entity.Ticket;
+import com.airline_ticketing_system.exception.ErrorMessage;
+import com.airline_ticketing_system.exception.MessageType;
+import com.airline_ticketing_system.exception.TcknException;
+import com.airline_ticketing_system.exception.TicketException;
 import com.airline_ticketing_system.repository.TicketRepository;
 import org.springframework.stereotype.Service;
 
@@ -38,7 +42,7 @@ public class TicketNumberSearchService {
                     .purchaseDate(ticket.get().getPurchaseDate())
                     .build();
         }else{
-            throw new RuntimeException("Ticket not found with ticket number: " + ticketNumber);
+            throw new TicketException(new ErrorMessage(MessageType.TICKET_NOT_FOUND, ticketNumber));
         }
     }
 }

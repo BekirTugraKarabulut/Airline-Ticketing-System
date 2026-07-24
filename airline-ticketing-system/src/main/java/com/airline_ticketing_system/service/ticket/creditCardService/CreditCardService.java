@@ -1,5 +1,8 @@
 package com.airline_ticketing_system.service.ticket.creditCardService;
 
+import com.airline_ticketing_system.exception.CreditCardException;
+import com.airline_ticketing_system.exception.ErrorMessage;
+import com.airline_ticketing_system.exception.MessageType;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -8,11 +11,11 @@ public class CreditCardService {
     public String normalizeAndMarkProcess(String creditCardNumber) {
 
         if (creditCardNumber == null || creditCardNumber.isBlank()) {
-            throw new IllegalArgumentException("Credit card number cannot be empty");
+            throw new CreditCardException(new ErrorMessage(MessageType.CREDIT_CARD_NOT_EMPTY , creditCardNumber));
         }
 
         if (!creditCardNumber.matches("[0-9\\s,-]+")) {
-            throw new IllegalArgumentException("Credit card number contains invalid characters");
+            throw new CreditCardException(new ErrorMessage(MessageType.CREDIT_CARD_INVALID_CHARACTERS , creditCardNumber));
         }
 
         String normalized = creditCardNumber.replaceAll("\\s", "")
@@ -20,7 +23,8 @@ public class CreditCardService {
                                             .replace(",", "");
 
         if (normalized.length() != 16) {
-            throw new IllegalArgumentException("Credit card number must contain 16 digits");
+            throw new CreditCardException(new ErrorMessage(MessageType.CREDIT_CARD_INVALID_LENGTH ,
+                    creditCardNumber.substring(0,6) + "******" + creditCardNumber.substring(12)));
         }
 
         return maskCreditCardNumber(normalized);

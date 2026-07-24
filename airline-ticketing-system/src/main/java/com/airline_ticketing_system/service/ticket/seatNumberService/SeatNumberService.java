@@ -2,6 +2,9 @@ package com.airline_ticketing_system.service.ticket.seatNumberService;
 
 import com.airline_ticketing_system.entity.Flight;
 import com.airline_ticketing_system.entity.Ticket;
+import com.airline_ticketing_system.exception.ErrorMessage;
+import com.airline_ticketing_system.exception.FlightException;
+import com.airline_ticketing_system.exception.MessageType;
 import com.airline_ticketing_system.repository.TicketRepository;
 import org.springframework.stereotype.Service;
 
@@ -21,7 +24,7 @@ public class SeatNumberService {
     public String generateSeatNumber(Flight flight) {
 
         if (flight == null) {
-            throw new IllegalArgumentException("Flight cannot be null");
+            throw new FlightException(new ErrorMessage(MessageType.FLIGHT_NULL , "Flight cannot be null."));
         }
 
         List<Ticket> tickets =
@@ -40,6 +43,6 @@ public class SeatNumberService {
             }
         }
 
-        throw new IllegalArgumentException("No seat number found for flight " + flight.getId());
+        throw new FlightException(new ErrorMessage(MessageType.NO_SEAT_FOUND_FOR_FLIGHT , flight.getId().toString()));
     }
 }

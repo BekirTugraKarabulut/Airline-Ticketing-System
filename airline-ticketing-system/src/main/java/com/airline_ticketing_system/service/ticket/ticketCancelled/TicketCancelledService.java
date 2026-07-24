@@ -1,6 +1,9 @@
 package com.airline_ticketing_system.service.ticket.ticketCancelled;
 
 import com.airline_ticketing_system.entity.Ticket;
+import com.airline_ticketing_system.exception.ErrorMessage;
+import com.airline_ticketing_system.exception.MessageType;
+import com.airline_ticketing_system.exception.TicketException;
 import com.airline_ticketing_system.repository.TicketRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
@@ -25,7 +28,7 @@ public class TicketCancelledService {
             ticketRepository.delete(ticket.get());
             ticket.get().getFlight().setSoldSeats(ticket.get().getFlight().getSoldSeats() - 1);
         }else{
-            throw new RuntimeException("Ticket not found with ticket number: " + ticketNumber);
+            throw new TicketException(new ErrorMessage(MessageType.TICKET_NOT_FOUND, ticketNumber));
         }
 
     }

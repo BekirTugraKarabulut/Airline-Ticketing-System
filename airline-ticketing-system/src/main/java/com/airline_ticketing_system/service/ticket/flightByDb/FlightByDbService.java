@@ -1,6 +1,9 @@
 package com.airline_ticketing_system.service.ticket.flightByDb;
 
 import com.airline_ticketing_system.entity.Flight;
+import com.airline_ticketing_system.exception.ErrorMessage;
+import com.airline_ticketing_system.exception.FlightException;
+import com.airline_ticketing_system.exception.MessageType;
 import com.airline_ticketing_system.repository.FlightRepository;
 import org.springframework.stereotype.Service;
 
@@ -22,7 +25,7 @@ public class FlightByDbService {
         if (flightOptional.isPresent()) {
             return flightOptional.get();
         } else {
-            throw new RuntimeException("Flight not found with id: " + id);
+            throw new FlightException(new ErrorMessage(MessageType.FLIGHT_NOT_FOUND , id.toString()));
         }
 
     }

@@ -5,6 +5,7 @@ import com.airline_ticketing_system.dto.DtoFlightRequest;
 import com.airline_ticketing_system.entity.Airline;
 import com.airline_ticketing_system.entity.Flight;
 import com.airline_ticketing_system.entity.Route;
+import com.airline_ticketing_system.exception.*;
 import com.airline_ticketing_system.repository.AirlineRepository;
 import com.airline_ticketing_system.repository.FlightRepository;
 import com.airline_ticketing_system.repository.RouteRepository;
@@ -33,18 +34,19 @@ public class FlightServiceImpl implements FlightService {
         Flight flight = new Flight();
 
         Airline airline = airlineRepository.findById(dtoFlightRequest.getAirlineId())
-                .orElseThrow(() -> new IllegalArgumentException("Airline not found with id: " + dtoFlightRequest.getAirlineId()));
+                .orElseThrow(() -> new AirlineException(new ErrorMessage(MessageType.AIRLINE_NOT_FOUND , dtoFlightRequest.getAirlineId().toString())));
         flight.setAirline(airline);
 
         Route route = routeRepository.findById(dtoFlightRequest.getRouteId())
-                .orElseThrow( () -> new IllegalArgumentException("Route not found with id: " + dtoFlightRequest.getRouteId()));
+                .orElseThrow(() -> new RouteException(new ErrorMessage(MessageType.ROUTE_NOT_FOUND , dtoFlightRequest.getRouteId().toString())));
         flight.setRoute(route);
 
         flight.setDepartureTime(dtoFlightRequest.getDepartureTime());
         flight.setArrivalTime(dtoFlightRequest.getArrivalTime());
 
         if(!flight.getDepartureTime().isBefore(flight.getArrivalTime())){
-            throw new IllegalArgumentException("Departure time must be before arrival time");
+            throw new FlightException(new ErrorMessage(MessageType.INVALID_TIME_EXCEPTION ,
+                     "Departure Time : "+ dtoFlightRequest.getDepartureTime().toString() + "Arrival Time : " + dtoFlightRequest.getArrivalTime().toString()));
         }
 
         flight.setCapacity(dtoFlightRequest.getCapacity());
@@ -71,7 +73,7 @@ public class FlightServiceImpl implements FlightService {
         List<Flight> flights = flightRepository.findAll();
 
         if(flights.isEmpty()){
-            throw new RuntimeException("No flights found");
+            throw new FlightException(new ErrorMessage(MessageType.FLIGHT_NOT_FOUND , "Flight not found."));
         }
         else{
             return flights.stream().map(flight -> {

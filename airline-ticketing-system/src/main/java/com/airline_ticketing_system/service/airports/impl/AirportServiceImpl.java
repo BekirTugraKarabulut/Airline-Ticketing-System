@@ -3,6 +3,9 @@ package com.airline_ticketing_system.service.airports.impl;
 import com.airline_ticketing_system.dto.DtoAirport;
 import com.airline_ticketing_system.dto.DtoAirportRequest;
 import com.airline_ticketing_system.entity.Airport;
+import com.airline_ticketing_system.exception.AirportException;
+import com.airline_ticketing_system.exception.ErrorMessage;
+import com.airline_ticketing_system.exception.MessageType;
 import com.airline_ticketing_system.repository.AirportRepository;
 import com.airline_ticketing_system.service.airports.AirportService;
 import org.springframework.stereotype.Service;
@@ -28,7 +31,7 @@ public class AirportServiceImpl implements AirportService {
         airport.setCode(dtoAirportRequest.getCode());
 
         if(airportRepository.findByAirportName(airport.getAirportName()).isPresent()){
-            throw new RuntimeException("Airport with name " + airport.getAirportName() + " already exists");
+            throw new AirportException(new ErrorMessage(MessageType.AIRPORT_EXISTS  , airport.getAirportName()));
         }
 
         Airport createdAirport = airportRepository.save(airport);
@@ -49,7 +52,7 @@ public class AirportServiceImpl implements AirportService {
         List<Airport> airports = airportRepository.findAll();
 
         if (airports.isEmpty()) {
-            throw new RuntimeException("No Airports found");
+            throw new AirportException(new ErrorMessage(MessageType.AIRPORTS_LIST_EMPTY , "No airports found in the database."));
         }else{
 
             return airports.stream().map(airport -> {

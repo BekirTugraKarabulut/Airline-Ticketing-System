@@ -3,6 +3,9 @@ package com.airline_ticketing_system.service.airline.impl;
 import com.airline_ticketing_system.dto.DtoAirline;
 import com.airline_ticketing_system.dto.DtoAirlineRequest;
 import com.airline_ticketing_system.entity.Airline;
+import com.airline_ticketing_system.exception.AirlineException;
+import com.airline_ticketing_system.exception.ErrorMessage;
+import com.airline_ticketing_system.exception.MessageType;
 import com.airline_ticketing_system.repository.AirlineRepository;
 import com.airline_ticketing_system.service.airline.AirlineService;
 import org.springframework.stereotype.Service;
@@ -26,7 +29,7 @@ public class AirlineServiceImpl implements AirlineService {
         airline.setCode(dtoAirlineRequest.getCode());
 
         if(airlineRepository.findByName(airline.getName()).isPresent()){
-            throw new RuntimeException("Airline with name " + airline.getName() + " already exists.");
+            throw new AirlineException(new ErrorMessage(MessageType.AIRLINE_EXISTS , airline.getName()));
         }
 
         Airline dbAirline = airlineRepository.save(airline);
@@ -45,7 +48,7 @@ public class AirlineServiceImpl implements AirlineService {
         List<Airline> airlines = airlineRepository.findAll();
 
         if(airlines.isEmpty()){
-            throw new RuntimeException("No airlines found.");
+            throw new AirlineException(new ErrorMessage(MessageType.AIRLINES_LIST_EMPTY, "No airlines found in the database."));
         }else{
 
             return airlines.stream().map(airline -> {

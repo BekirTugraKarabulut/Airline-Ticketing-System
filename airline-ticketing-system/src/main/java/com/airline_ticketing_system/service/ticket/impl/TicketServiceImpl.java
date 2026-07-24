@@ -4,6 +4,10 @@ import com.airline_ticketing_system.dto.DtoTicket;
 import com.airline_ticketing_system.dto.DtoTicketRequest;
 import com.airline_ticketing_system.entity.Flight;
 import com.airline_ticketing_system.entity.Ticket;
+import com.airline_ticketing_system.exception.ErrorMessage;
+import com.airline_ticketing_system.exception.FlightException;
+import com.airline_ticketing_system.exception.MessageType;
+import com.airline_ticketing_system.exception.TcknException;
 import com.airline_ticketing_system.repository.TicketRepository;
 import com.airline_ticketing_system.service.ticket.TicketService;
 import com.airline_ticketing_system.service.ticket.convertToDto.ConvertToDtoTicket;
@@ -49,11 +53,11 @@ public class TicketServiceImpl implements TicketService {
         Flight flight = flightByDbService.findTicketByFlightId(dtoTicketRequest.getFlightId());
 
         if(flight.getSoldSeats() >= flight.getCapacity()){
-            throw new IllegalArgumentException("Flight is full");
+            throw new FlightException(new ErrorMessage(MessageType.FLIGHT_FULL , flight.getCapacity().toString()));
         }
 
         if(!tcknProcessService.processTckn(dtoTicketRequest.getTckn())){
-            throw new IllegalArgumentException("Invalid TCKN");
+            throw new TcknException(new ErrorMessage(MessageType.TCKN_INVALID , dtoTicketRequest.getTckn()));
         }
 
         BigDecimal ticketPrice = ticketPriceService.calculateTicketPrice(flight);
